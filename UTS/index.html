@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Data Mahasiswa</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f3f4f6;
+        color: #1e293b;
+        margin: 0;
+        padding: 30px;
+      }
+      h2 {
+        text-align: center;
+        color: #0f172a;
+        margin-bottom: 25px;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      form {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 25px 30px;
+        width: 360px;
+      }
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+      }
+      input:focus,
+      select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 4px rgba(37, 99, 235, 0.4);
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #1e40af;
+      }
+      .note {
+        margin-top: 12px;
+        background: #fff7ed;
+        border: 1px solid #fcd34d;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+        color: #92400e;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .info {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 25px;
+        width: 420px;
+      }
+      .info h3 {
+        margin-top: 0;
+        color: #0f172a;
+      }
+      .info-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 15px;
+        background: #f8fafc;
+        margin-bottom: 20px;
+      }
+      .info-box strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .check {
+        margin: 6px 0;
+      }
+      .table-container {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
+      }
+      table {
+         width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+    }
+
+    th,
+    td {
+        border: 1px solid #cbd5e1; /* 🔹 Garis grid di tiap sel */
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    th {
+        background: #2563eb;
+        color: white;
+    }
+
+    tr:hover {
+        background: #f1f5f9;
+    }
+
+      th {
+        background: #2563eb;
+        color: white;
+      }
+      tr:hover {
+        background: #f1f5f9;
+      }
+      caption {
+        caption-side: top;
+        font-weight: 700;
+        text-align: left;
+        padding: 6px 0;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Form Input Data Mahasiswa</h2>
+
+    <div class="container">
+      <!-- Form Input -->
+      <form id="formMahasiswa">
+        <label>NAMA LENGKAP</label>
+        <input type="text" id="nama" required />
+
+        <label>NIM</label>
+        <input type="text" id="nim" required />
+
+        <label>SEMESTER</label>
+        <select id="semester" required>
+          <option value="">-- Pilih Semester --</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+        </select>
+
+        <label>PROGRAM STUDI</label>
+        <select id="prodi" required>
+          <option value="">-- Pilih Program Studi --</option>
+          <option>Teknik Informatika</option>
+          <option>Sistem Informasi</option>
+          <option>Teknik Sipil</option>
+        </select>
+
+        <label>EMAIL</label>
+        <input type="email" id="email" required />
+
+        <button type="submit">Kirim Data</button>
+
+        <div class="note">💡 Isi data Mahasiswa dengan benar.</div>
+      </form>
+
+      <!-- Informasi Pengiriman -->
+      <div class="info">
+        <h3>Informasi Pengiriman</h3>
+
+        <!-- Kotak Info -->
+        <div class="info-box">
+          <strong>Apa yang terjadi saat Anda klik "Kirim Data"?</strong>
+          <div class="check">✅ Data ditampilkan di Console</div>
+          <div class="check">✅ Data disimpan di array</div>
+          <div class="check">✅ Jumlah data di-update</div>
+          <div class="check">✅ Form akan kosong kembali</div>
+        </div>
+
+        <!-- Tabel di bawah kotak -->
+        <caption>
+          <strong>Data Mahasiswa</strong>
+        </caption>
+        <div class="table-container">
+          <table id="tabelMahasiswa">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Info</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Nur Eka Herawati</td>
+                <td>Prodi: Teknik Informatika, Semester: 3</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Delva Crisnabela</td>
+                <td>Prodi: Sistem Informasi, Semester: 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const dataMahasiswa = [
+        {
+          nama: "Nur Eka Herawati",
+          prodi: "Teknik Informatika",
+          semester: "3",
+        },
+        { nama: "Delva Crisnabela", prodi: "Sistem Informasi", semester: "1" },
+      ];
+
+      // Fungsi untuk update tabel langsung
+      function updateTable() {
+        const tbody = document.querySelector("#tabelMahasiswa tbody");
+        tbody.innerHTML = "";
+        dataMahasiswa.forEach((mhs, i) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${mhs.nama}</td>
+        <td>Prodi: ${mhs.prodi}, Semester: ${mhs.semester}</td>
+      `;
+          tbody.appendChild(row);
+        });
+      }
+
+      // Inisialisasi tabel saat awal
+      updateTable();
+
+      // Saat form dikirim
+      document
+        .getElementById("formMahasiswa")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const nama = document.getElementById("nama").value.trim();
+          const nim = document.getElementById("nim").value.trim();
+          const semester = document.getElementById("semester").value;
+          const prodi = document.getElementById("prodi").value;
+          const email = document.getElementById("email").value.trim();
+
+          if (!nama || !nim || !semester || !prodi || !email) {
+            alert("Harap isi semua data dengan benar!");
+            return;
+          }
+
+          const data = { nama, nim, semester, prodi, email };
+          dataMahasiswa.push(data);
+
+          console.log("Data baru:", data);
+          console.log("Semua data:", dataMahasiswa);
+
+          // Update tabel langsung
+          updateTable();
+
+          // Kosongkan form
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
